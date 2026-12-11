@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Button from './ui/Button.jsx'
 import MovieOptions from './MovieOptions.jsx'
+import SurveySummary from './SurveySummary.jsx'
 
 // ค่าเริ่มต้นของช่องกรอกทั้งหมด จะถูกใช้ตอนเปิดฟอร์มและกดรีเซ็ต
 const initialFormData = {
@@ -63,6 +64,20 @@ function SurveyForm({ movies }) {
       errors[fieldName] ? 'border-red-500' : 'border-[#dedede]'
     }`
 
+  if (isSubmitted) {
+    const selectedMovie = movies.find(
+      (movie) => `${movie.title} (${movie.year})` === formData.favoriteMovie,
+    )
+
+    return (
+      <SurveySummary
+        formData={formData}
+        movie={selectedMovie}
+        onNewSurvey={handleReset}
+      />
+    )
+  }
+
   return (
     <form noValidate onSubmit={handleSubmit} onReset={handleReset}>
       <div className="p-6">
@@ -123,11 +138,6 @@ function SurveyForm({ movies }) {
           />
         </div>
 
-        {isSubmitted && (
-          <p className="mt-4 text-sm text-green-700" role="status">
-            ตรวจสอบข้อมูลเรียบร้อยแล้ว ขอบคุณสำหรับความคิดเห็น
-          </p>
-        )}
       </div>
 
       <div className="flex items-center justify-between border-t border-gray-200 px-6 py-3">
